@@ -1,19 +1,23 @@
 # Project Rules — Album Production Diary
 
+## Language
+- The entire site and platform must be in English: UI copy, content, metadata, code comments, commit messages, and documentation.
+- Write only in English; do not introduce other languages unless explicitly requested.
+
 ## Language & Framework
-- Usa sempre TypeScript.
-- Usa Next.js App Router.
-- Usa Tailwind CSS per lo styling.
+- Always use TypeScript.
+- Use the Next.js App Router.
+- Use Tailwind CSS for styling.
 
 ## Dependencies
-- Non installare nuove dipendenze senza chiedere.
+- Do not install new dependencies without asking.
 
 ## Codebase Exploration
-- Non esplorare tutta la codebase se non esplicitamente richiesto.
-- Prima di modificare un file, leggi solo i file taggati nel messaggio.
+- Do not explore the whole codebase unless explicitly requested.
+- Before modifying a file, read only the files tagged in the message.
 
 ## Code Style
-- Preferisci componenti piccoli e riutilizzabili.
+- Prefer small, reusable components.
 
 ## Security
-- Non inserire segreti nel codice; usa variabili d'ambiente.
+- Never hardcode secrets in the code; use environment variables.

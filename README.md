@@ -1,8 +1,8 @@
 # Album Production Diary
 
-Diario di produzione di un album: un sito Next.js che raccoglierà note, sessioni in studio, foto e materiali legati alla realizzazione del disco.
+The production diary of an album: a Next.js site collecting notes, studio sessions, photos, and materials from the making of the record.
 
-> Nome progetto provvisorio — soggetto a modifica.
+> Provisional project name — subject to change.
 
 ## Stack
 
@@ -12,47 +12,51 @@ Diario di produzione di un album: un sito Next.js che raccoglierà note, session
 - [Tailwind CSS](https://tailwindcss.com) 4
 - ESLint 10 + `eslint-config-next`
 
-## Requisiti
+## Requirements
 
 - Node.js 20+
 - npm
 
-## Avvio in locale
+## Getting started
 
 ```bash
-# installa le dipendenze
+# install dependencies
 npm install
 
-# avvia il server di sviluppo (http://localhost:3000)
+# start the development server (http://localhost:3000)
 npm run dev
 ```
 
-## Comandi disponibili
+## Available scripts
 
-| Comando         | Descrizione                                  |
-| --------------- | -------------------------------------------- |
-| `npm run dev`   | Avvia il server di sviluppo con hot reload    |
-| `npm run build` | Crea la build di produzione                   |
-| `npm start`     | Avvia la build di produzione                  |
-| `npm run lint`  | Esegue ESLint sul progetto                    |
+| Script          | Description                                 |
+| --------------- | ------------------------------------------- |
+| `npm run dev`   | Starts the development server with hot reload |
+| `npm run build` | Creates a production build                   |
+| `npm start`     | Serves the production build                  |
+| `npm run lint`  | Runs ESLint across the project               |
 
-## Variabili d'ambiente
+## Environment variables
 
-Copia il file di esempio e compila i valori necessari:
+Copy the example file and fill in the values you need:
 
 ```bash
 cp .env.example .env.local
 ```
 
-Nessuna variabile è attualmente richiesta. Non committare mai segreti: usa solo file `.env.local` / variabili d'ambiente.
+No variables are currently required. Never commit secrets: use `.env.local` files or environment variables only.
 
-## Struttura del progetto
+## Project structure
 
 ```
-app/          # route e layout (App Router)
-components/   # componenti UI riutilizzabili
-lib/          # utility e logica condivisa
-content/      # contenuti (testi, metadata del diario)
-prisma/       # schema e migrazioni database (non ancora configurato)
-public/       # asset statici
+app/          # routes and layouts (App Router)
+components/   # small, reusable UI components
+lib/          # shared utilities and logic
+content/      # album diary content (text, metadata)
+prisma/       # database schema and migrations (not configured yet)
+public/       # static assets
 ```
+
+## Language
+
+The site and platform are English-only: all UI copy, content, metadata, and documentation are written in English.
