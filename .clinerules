@@ -1,8 +1,9 @@
 # Project Rules — Album Production Diary
 
 ## Language
-- The entire site and platform must be in English: UI copy, content, metadata, code comments, commit messages, and documentation.
-- Write only in English; do not introduce other languages unless explicitly requested.
+- All user-facing copy (UI strings, metadata, README, emails): English.
+- Code, identifiers, comments, commit messages: English.
+- Do not introduce Italian strings anywhere in the project.
 
 ## Language & Framework
 - Always use TypeScript.

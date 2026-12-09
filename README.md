@@ -44,7 +44,35 @@ Copy the example file and fill in the values you need:
 cp .env.example .env.local
 ```
 
-No variables are currently required. Never commit secrets: use `.env.local` files or environment variables only.
+Currently required:
+
+| Variable       | Description                                                        |
+| -------------- | ------------------------------------------------------------------ |
+| `DATABASE_URL` | Database connection string. `file:./dev.db` in local development.  |
+
+Never commit secrets: use `.env.local` files or environment variables only.
+
+## Database
+
+Prisma is the ORM, with SQLite as the development database.
+
+```bash
+# 1. create your local env files (only if you have not done it yet)
+cp .env.example .env         # read by the Prisma CLI
+cp .env.example .env.local   # read by Next.js
+
+# 2. create the database and apply all migrations
+npx prisma migrate dev
+
+# 3. inspect and edit data in the browser
+npx prisma studio
+```
+
+- `DATABASE_URL` points to `file:./dev.db`, relative to the `prisma/` folder.
+- The Prisma CLI only loads `.env`, not `.env.local`: both files are needed locally.
+- After changing `prisma/schema.prisma`, run `npx prisma migrate dev --name <migration-name>`.
+- `prisma generate` runs automatically on `npm install` through the `postinstall` script.
+- SQLite is used in development only; the migration to Postgres is planned before deploy.
 
 ## Project structure
 
@@ -53,7 +81,7 @@ app/          # routes and layouts (App Router)
 components/   # small, reusable UI components
 lib/          # shared utilities and logic
 content/      # album diary content (text, metadata)
-prisma/       # database schema and migrations (not configured yet)
+prisma/       # Prisma schema and migrations
 public/       # static assets
 ```
 
