@@ -1,0 +1,19 @@
+# Project Rules — Album Production Diary
+
+## Language & Framework
+- Usa sempre TypeScript.
+- Usa Next.js App Router.
+- Usa Tailwind CSS per lo styling.
+
+## Dependencies
+- Non installare nuove dipendenze senza chiedere.
+
+## Codebase Exploration
+- Non esplorare tutta la codebase se non esplicitamente richiesto.
+- Prima di modificare un file, leggi solo i file taggati nel messaggio.
+
+## Code Style
+- Preferisci componenti piccoli e riutilizzabili.
+
+## Security
+- Non inserire segreti nel codice; usa variabili d'ambiente.
