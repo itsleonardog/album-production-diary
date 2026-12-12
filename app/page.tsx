@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Home() {
   return (
     <section className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-6 py-24 sm:py-32">
@@ -14,6 +16,15 @@ export default function Home() {
         caldi: appunti di studio, ascolti e decisioni dietro ogni brano. Segui il
         making of del disco e pre-ordina l&rsquo;album prima dell&rsquo;uscita.
       </p>
+
+      <div className="mt-9">
+        <Link
+          href="/diary"
+          className="inline-flex items-center rounded-full border border-ochre px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-ochre/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-ochre focus-visible:ring-offset-4 focus-visible:ring-offset-cream"
+        >
+          Read the production diary →
+        </Link>
+      </div>
     </section>
   );
 }

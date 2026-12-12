@@ -29,12 +29,14 @@ npm run dev
 
 ## Available scripts
 
-| Script          | Description                                 |
-| --------------- | ------------------------------------------- |
-| `npm run dev`   | Starts the development server with hot reload |
-| `npm run build` | Creates a production build                   |
-| `npm start`     | Serves the production build                  |
-| `npm run lint`  | Runs ESLint across the project               |
+| Script            | Description                                   |
+| ----------------- | --------------------------------------------- |
+| `npm run dev`     | Starts the development server with hot reload |
+| `npm run build`   | Creates a production build                    |
+| `npm start`       | Serves the production build                   |
+| `npm run lint`    | Runs ESLint across the project                |
+| `npm run db:seed` | Seeds the development database with diary entries |
+| `npm run db:reset`| Resets the database and re-applies migrations and seed |
 
 ## Environment variables
 
@@ -91,6 +93,20 @@ Authentication is handled by [Auth.js](https://authjs.dev) (NextAuth v5) with a 
 ### AUTH_SECRET
 
 Generate a secret with `openssl rand -base64 32` and place it in `.env` as `AUTH_SECRET`. Never commit real secrets.
+
+## Production diary
+
+Public pages:
+
+| Route           | Description                    |
+| --------------- | ------------------------------ |
+| `/diary`        | List of published entries      |
+| `/diary/[slug]` | Single entry, rendered from Markdown |
+
+- Data comes from Prisma (`DiaryEntry`). Drafts (`published: false`) are hidden from the public list and return `404` on detail.
+- Seed in development: `npm run db:seed`
+- Reset / DB in development: `npm run db:reset`
+- Cache: entries are cached with `cacheTag('diary')` (list: `cacheLife('hours')`, detail: `cacheLife('days')`) through the `use cache` directive. There is no admin UI and no revalidation endpoint yet, so after editing rows in Prisma Studio the cached output stays the same until the cache entry expires. The simplest workaround is to restart the dev server (`Ctrl+C`, then `npm run dev`); a dev-only endpoint calling `revalidateTag('diary')` is deliberately not part of this task.
 
 ## Project structure
 
