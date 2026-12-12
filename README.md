@@ -74,6 +74,24 @@ npx prisma studio
 - `prisma generate` runs automatically on `npm install` through the `postinstall` script.
 - SQLite is used in development only; the migration to Postgres is planned before deploy.
 
+## Authentication
+
+Authentication is handled by [Auth.js](https://authjs.dev) (NextAuth v5) with a Prisma adapter and email magic links. No password is required.
+
+### How to test
+
+1. Run `npm run dev`.
+2. Visit `/signin` and submit an email address.
+3. Check the terminal running the dev server: the magic link is printed there.
+4. Click the link: you are signed in.
+5. Verify in `npx prisma studio` that a `User` row was created.
+
+> Note: email delivery is stubbed in development and will be wired to a real provider in a later task.
+
+### AUTH_SECRET
+
+Generate a secret with `openssl rand -base64 32` and place it in `.env` as `AUTH_SECRET`. Never commit real secrets.
+
 ## Project structure
 
 ```
