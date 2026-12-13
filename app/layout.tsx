@@ -27,7 +27,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Album Production Diary",
   description:
-    "Diario di produzione di \u201cShedding Tears in Times of Drought\u201d: appunti di studio, ascolti e pre-ordine dell\u2019album.",
+    "Production diary for \u201cShedding Tears in Times of Drought\u201d: studio notes, listening sessions, and pre-order\u2026",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

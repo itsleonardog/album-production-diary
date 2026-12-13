@@ -108,6 +108,13 @@ Public pages:
 - Reset / DB in development: `npm run db:reset`
 - Cache: entries are cached with `cacheTag('diary')` (list: `cacheLife('hours')`, detail: `cacheLife('days')`) through the `use cache` directive. There is no admin UI and no revalidation endpoint yet, so after editing rows in Prisma Studio the cached output stays the same until the cache entry expires. The simplest workaround is to restart the dev server (`Ctrl+C`, then `npm run dev`); a dev-only endpoint calling `revalidateTag('diary')` is deliberately not part of this task.
 
+## Pre-order
+
+- The homepage shows a progress bar driven by the `Order` model (status: `paid`).
+- Stripe checkout is not yet wired (planned for a later task). For now, orders can be created manually via Prisma Studio for testing.
+- The progress goal is configurable via `PREORDER_GOAL` (default `200`).
+- Cache: orders are cached with the tag `orders` (`cacheLife('minutes')`) through the `use cache` directive. After manually changing an order status in Prisma Studio, restart the dev server to see the change.
+
 ## Project structure
 
 ```

@@ -12,8 +12,8 @@ type NavItem = {
 
 const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "Diario", href: "/diario" },
-  { label: "Pre-ordina", href: "/preordina" },
+  { label: "Diary", href: "/diary" },
+  { label: "Pre-order", href: "/#pre-order" },
   { label: "Spotify", href: "#", external: true },
 ];
 
